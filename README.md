@@ -1,98 +1,97 @@
 # Logistic Regression Classifier
 
-**Language:** Python  
-**Area:** Binary classification
+A binary logistic regression classifier implemented from scratch using Python and NumPy. It demonstrates probabilistic classification, maximum likelihood, binary cross-entropy, and batch gradient descent without using a machine-learning estimator library.
 
-## Overview
+## Features
+- Numerically stable sigmoid function
+- Binary cross-entropy loss
+- Batch gradient descent
+- Optional L2 regularisation
+- Feature standardisation
+- Probability prediction and configurable decision threshold
+- Accuracy, precision, recall, F1-score, and confusion matrix
+- Finite-difference gradient-check test
+- Reproducible synthetic-data example
 
-This repository explores binary classification through a focused, reproducible Python project. The aim is to understand the underlying algorithms, implement the important components clearly, and evaluate the results rather than treating a machine-learning library as a black box.
-
-## Objectives
-
-- [ ] Implement the sigmoid function with numerically stable calculations.
-- [ ] Train a binary classifier using batch gradient descent.
-- [ ] Support configurable learning rate, iteration count, and decision threshold.
-- [ ] Report accuracy, precision, recall, F1-score, and confusion matrix.
-- [ ] Compare the implementation with a trusted reference implementation.
-
-## Planned project structure
-
+## Structure
 ```text
 logistic-regression-classifier/
-├── data/
-│   └── README.md
-├── examples/
-├── src/
+├── .github/workflows/ci.yml
+├── examples/train_demo.py
+├── src/logistic_regression/
+│   ├── __init__.py
+│   ├── model.py
+│   ├── preprocessing.py
+│   └── metrics.py
 ├── tests/
+│   ├── test_model.py
+│   └── test_metrics.py
 ├── .gitignore
+├── pyproject.toml
 └── README.md
 ```
 
-## Requirements
+## Mathematical model
+The linear score is `z = Xw + b`. The sigmoid maps it to a probability:
+`p = 1 / (1 + exp(-z))`.
 
-The planned dependencies are:
+The binary cross-entropy objective is
+`J = -mean(y log(p) + (1-y) log(1-p))`.
 
-- `NumPy`
-- `Matplotlib`
-- `pytest`
-
-Use a virtual environment and install only the dependencies needed by the implementation. A pinned `requirements.txt` or `pyproject.toml` should be added when the implementation is created.
+For L2-regularised batch gradient descent:
+`dw = X.T @ (p-y) / m + lambda*w`
+and `db = mean(p-y)`.
 
 ## Setup
+Python 3.10+ is recommended.
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
-
-**Windows PowerShell**
+Windows PowerShell:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS**
+Linux/macOS:
 ```bash
 source .venv/bin/activate
 ```
 
-Install the project dependencies once the dependency file is available:
-
+Install:
 ```bash
-pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
-## Data
+Run example:
+```bash
+python examples/train_demo.py
+```
 
-A binary classification dataset with numeric features and labels encoded as 0 and 1.
-
-See [`data/README.md`](data/README.md) for data handling guidance. Do not commit secrets, private datasets, or large generated files.
-
-## Running
-
-The implementation and runnable examples will be documented here when the source code is added. The intended entry points will live in `examples/`.
-
-## Testing
-
-Tests will live in `tests/` and should be runnable with:
-
+Run tests:
 ```bash
 python -m pytest
 ```
 
-## Development principles
+## Basic usage
+```python
+import numpy as np
+from logistic_regression import LogisticRegression, StandardScaler
 
-- Prefer readable, modular code over premature optimisation.
-- Make experiments reproducible with fixed random seeds where applicable.
-- Validate input shapes, types, and edge cases.
-- Separate training, evaluation, and inference.
-- Report meaningful metrics and explain their limitations.
-- Document assumptions, design choices, and known limitations.
+X = np.array([[1., 2.], [2., 1.], [3., 4.], [4., 3.]])
+y = np.array([0, 0, 1, 1])
 
-## Status
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+model = LogisticRegression(learning_rate=0.1, n_iterations=2000)
+model.fit(X_scaled, y)
 
-**Status:** Project scaffold and documentation prepared; implementation is the next step.
+print(model.predict_proba(X_scaled))
+print(model.predict(X_scaled))
+```
 
-## Licence
+Labels must be binary (0 and 1). Standardise using training-set statistics only. This is an educational implementation, not a validated production replacement for established ML libraries.
 
-Add a licence before publishing code. Also verify the licences of any datasets, pretrained weights, and third-party resources used by this project.
+## Extensions
+Try stochastic/mini-batch gradient descent, L1 regularisation, multiclass softmax regression, ROC-AUC, and model persistence.
