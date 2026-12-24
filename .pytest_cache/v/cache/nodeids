@@ -1,0 +1,10 @@
+[
+  "tests/test_metrics.py::test_metrics",
+  "tests/test_model.py::test_gradient_matches_finite_difference",
+  "tests/test_model.py::test_invalid_labels_raise",
+  "tests/test_model.py::test_learns_separable_data_and_loss_falls",
+  "tests/test_model.py::test_probabilities_sum_to_one",
+  "tests/test_model.py::test_scaler_handles_constant_feature",
+  "tests/test_model.py::test_sigmoid_is_stable",
+  "tests/test_model.py::test_unfitted_prediction_raises"
+]
